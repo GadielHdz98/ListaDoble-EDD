@@ -1,0 +1,202 @@
+
+==============================================
+ Prueba: insertarOrdenado(dato)
+==============================================
+insertarOrdenado(15)
+cabeza -> cola: [15]
+cola -> cabeza: [15]
+tamanio = 1
+
+insertarOrdenado(8)
+cabeza -> cola: [8 <-> 15]
+cola -> cabeza: [15 <-> 8]
+tamanio = 2
+
+insertarOrdenado(23)
+cabeza -> cola: [8 <-> 15 <-> 23]
+cola -> cabeza: [23 <-> 15 <-> 8]
+tamanio = 3
+
+insertarOrdenado(4)
+cabeza -> cola: [4 <-> 8 <-> 15 <-> 23]
+cola -> cabeza: [23 <-> 15 <-> 8 <-> 4]
+tamanio = 4
+
+insertarOrdenado(8)
+cabeza -> cola: [4 <-> 8 <-> 8 <-> 15 <-> 23]
+cola -> cabeza: [23 <-> 15 <-> 8 <-> 8 <-> 4]
+tamanio = 5
+
+insertarOrdenado(42)
+cabeza -> cola: [4 <-> 8 <-> 8 <-> 15 <-> 23 <-> 42]
+cola -> cabeza: [42 <-> 23 <-> 15 <-> 8 <-> 8 <-> 4]
+tamanio = 6
+
+insertarOrdenado(16)
+cabeza -> cola: [4 <-> 8 <-> 8 <-> 15 <-> 16 <-> 23 <-> 42]
+cola -> cabeza: [42 <-> 23 <-> 16 <-> 15 <-> 8 <-> 8 <-> 4]
+tamanio = 7
+
+insertarOrdenado(1)
+cabeza -> cola: [1 <-> 4 <-> 8 <-> 8 <-> 15 <-> 16 <-> 23 <-> 42]
+cola -> cabeza: [42 <-> 23 <-> 16 <-> 15 <-> 8 <-> 8 <-> 4 <-> 1]
+tamanio = 8
+
+insertarOrdenado(99)
+cabeza -> cola: [1 <-> 4 <-> 8 <-> 8 <-> 15 <-> 16 <-> 23 <-> 42 <-> 99]
+cola -> cabeza: [99 <-> 42 <-> 23 <-> 16 <-> 15 <-> 8 <-> 8 <-> 4 <-> 1]
+tamanio = 9
+
+  [OK]    Quedó ordenada
+  [OK]    tamanio = 9
+  [OK]    Enlaces correctos
+
+==============================================
+ Prueba: insertarEnPosicion(pos, dato)
+==============================================
+insertarEnPosicion(0, 20)  -> lista vacía
+cabeza -> cola: [20]
+cola -> cabeza: [20]
+tamanio = 1
+
+insertarEnPosicion(0, 10)  -> al inicio
+cabeza -> cola: [10 <-> 20]
+cola -> cabeza: [20 <-> 10]
+tamanio = 2
+
+insertarEnPosicion(2, 40)  -> al final (pos == tamanio)
+cabeza -> cola: [10 <-> 20 <-> 40]
+cola -> cabeza: [40 <-> 20 <-> 10]
+tamanio = 3
+
+insertarEnPosicion(2, 30)  -> en medio
+cabeza -> cola: [10 <-> 20 <-> 30 <-> 40]
+cola -> cabeza: [40 <-> 30 <-> 20 <-> 10]
+tamanio = 4
+
+  [OK]    Lista = [10, 20, 30, 40]
+  [OK]    Enlaces correctos
+insertarEnPosicion(-1, 5)  -> posición inválida
+  Mensaje: Posición -1 fuera de rango (0 a 4)
+  [OK]    Rechaza pos = -1
+insertarEnPosicion(9, 5)   -> posición inválida
+  Mensaje: Posición 9 fuera de rango (0 a 4)
+  [OK]    Rechaza pos = 9
+  [OK]    La lista no cambió
+
+==============================================
+ Prueba: eliminarPorValor(x)
+==============================================
+cabeza -> cola: [5 <-> 10 <-> 15 <-> 20 <-> 25]
+cola -> cabeza: [25 <-> 20 <-> 15 <-> 10 <-> 5]
+tamanio = 5
+
+eliminarPorValor(15) -> en medio
+  [OK]    Regresa true
+cabeza -> cola: [5 <-> 10 <-> 20 <-> 25]
+cola -> cabeza: [25 <-> 20 <-> 10 <-> 5]
+tamanio = 4
+
+eliminarPorValor(5)  -> la cabeza
+  [OK]    Regresa true
+cabeza -> cola: [10 <-> 20 <-> 25]
+cola -> cabeza: [25 <-> 20 <-> 10]
+tamanio = 3
+
+eliminarPorValor(25) -> la cola
+  [OK]    Regresa true
+cabeza -> cola: [10 <-> 20]
+cola -> cabeza: [20 <-> 10]
+tamanio = 2
+
+eliminarPorValor(99) -> no existe
+  [OK]    Regresa false
+  [OK]    Lista = [10, 20]
+  [OK]    Enlaces correctos
+eliminarPorValor en lista de un elemento y en lista vacía
+  [OK]    Quita el único nodo
+  [OK]    Vacía: regresa false
+  [OK]    Enlaces correctos (vacía)
+
+==============================================
+ Prueba: eliminarEnPosicion(pos)
+==============================================
+cabeza -> cola: [100 <-> 200 <-> 300 <-> 400 <-> 500 <-> 600]
+cola -> cabeza: [600 <-> 500 <-> 400 <-> 300 <-> 200 <-> 100]
+tamanio = 6
+
+eliminarEnPosicion(3) -> en medio (camina desde la cola)
+  [OK]    Regresa 400
+cabeza -> cola: [100 <-> 200 <-> 300 <-> 500 <-> 600]
+cola -> cabeza: [600 <-> 500 <-> 300 <-> 200 <-> 100]
+tamanio = 5
+
+eliminarEnPosicion(1) -> en medio (camina desde la cabeza)
+  [OK]    Regresa 200
+cabeza -> cola: [100 <-> 300 <-> 500 <-> 600]
+cola -> cabeza: [600 <-> 500 <-> 300 <-> 100]
+tamanio = 4
+
+eliminarEnPosicion(0) -> la cabeza
+  [OK]    Regresa 100
+cabeza -> cola: [300 <-> 500 <-> 600]
+cola -> cabeza: [600 <-> 500 <-> 300]
+tamanio = 3
+
+eliminarEnPosicion(tamanio-1) -> la cola
+  [OK]    Regresa 600
+cabeza -> cola: [300 <-> 500]
+cola -> cabeza: [500 <-> 300]
+tamanio = 2
+
+  [OK]    Lista = [300, 500]
+  [OK]    Enlaces correctos
+eliminarEnPosicion(-1) y eliminarEnPosicion(2) -> inválidas
+  Mensaje: Posición -1 fuera de rango (0 a 1)
+  [OK]    Rechaza pos = -1
+  Mensaje: Posición 2 fuera de rango (0 a 1)
+  [OK]    Rechaza pos = tamanio
+  Mensaje: Posición 0 fuera de rango (0 a -1)
+  [OK]    Rechaza en lista vacía
+
+==============================================
+ Prueba: eliminarUltimo()
+==============================================
+cabeza -> cola: [1 <-> 2 <-> 3]
+cola -> cabeza: [3 <-> 2 <-> 1]
+tamanio = 3
+
+eliminarUltimo()
+  [OK]    Regresa true
+  [OK]    Enlaces correctos
+cabeza -> cola: [1 <-> 2]
+cola -> cabeza: [2 <-> 1]
+tamanio = 2
+
+eliminarUltimo()
+  [OK]    Regresa true
+  [OK]    Enlaces correctos
+cabeza -> cola: [1]
+cola -> cabeza: [1]
+tamanio = 1
+
+eliminarUltimo()
+  [OK]    Regresa true
+  [OK]    Enlaces correctos
+cabeza -> cola: []
+cola -> cabeza: []
+tamanio = 0
+
+eliminarUltimo() con la lista vacía
+  [OK]    Regresa false
+  [OK]    tamanio = 0
+Después de vaciarla se puede volver a usar:
+cabeza -> cola: [3 <-> 9]
+cola -> cabeza: [9 <-> 3]
+tamanio = 2
+
+  [OK]    Enlaces correctos
+
+==============================================
+ Resultado: 35 de 35 pruebas correctas
+==============================================
